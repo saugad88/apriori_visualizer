@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apriori Algorithm Visualizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>🧩 Apriori Algorithm Visualizer</h1>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Upload CSV:</label>
+    <input type="file" name="file" required><br><br>
+
+    <label>Min Support:</label>
+    <input type="number" name="min_support" step="0.01" value="0.5"><br><br>
+
+    <label>Min Confidence:</label>
+    <input type="number" name="min_conf" step="0.01" value="0.6"><br><br>
+
+    <button type="submit">Run Apriori</button>
+  </form>
+
+  {% if chart_html %}
+  <h2>Frequent Itemsets</h2>
+  <div>{{ chart_html|safe }}</div>
+  {% endif %}
+
+  {% if rules_html %}
+  <h2>Association Rules</h2>
+  <div class="table">{{ rules_html|safe }}</div>
+  {% endif %}
+</body>
+</html>

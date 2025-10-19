@@ -1,0 +1,4 @@
+flask
+pandas
+mlxtend
+plotly
